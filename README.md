@@ -161,6 +161,10 @@ tax amount of each line is sent); a refund carried no id (it is keyed by `Refund
    backfill lock is per process, and so is the rate limit pause (a 429 pauses this process; another process learns it
    from its own 429).
 
+## Brand assets
+
+The plugin icon, the cover and the screenshots show the official Xero logo, unaltered: the Xero wordmark logo (Midnight, SVG) from the logo download Xero offers on its media page (`https://www.xero.com/us/media/downloads/`), which links to Xero's brand library at `https://brandfolder.com/s/sv3tg7pcr55k8bv8jgggxtxn`. The icon is that file with only `role="img"` and a `<title>` added to the root. The design sources in `design/` use its shapes character for character inside a group (`id="logo"`) whose `transform` only sets position and size, and the cover and the screenshots are rendered from them at 1600 by 1000 (the screenshots are mockups of this plugin's own screens). `BrandAssetsTests` pins the logo. The Xero names and logos belong to their owners and are used here only to identify the service this plugin connects to; they are not licensed under this repository's license.
+
 ## Build and test
 
 Not built or run in this change (the task forbade running any build or test). To do so, with SDK 3.19.0 restored:
