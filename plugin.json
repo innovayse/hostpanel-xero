@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "xero",
   "name": "Xero",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Innovayse",
   "description": "Posts invoices, payments, refunds and credit notes to Xero, one way, with a per-document sync state and a backfill.",
   "type": "App",
@@ -113,7 +113,7 @@
         { "id": "connection", "path": "/connection", "title": "page.connection", "view": "views/connection.json" },
         { "id": "backfill", "path": "/backfill", "title": "page.backfill", "view": "views/backfill.json" },
         { "id": "invoice", "path": "/invoices/{invoiceId}", "title": "page.invoice", "view": "views/invoice.json" },
-        { "id": "creditNote", "path": "/credit-notes/{creditNoteId}", "title": "page.creditNote", "view": "views/credit-note.json" }
+        { "id": "credit-note", "path": "/credit-notes/{creditNoteId}", "title": "page.creditNote", "view": "views/credit-note.json" }
       ]
     }
   }
