@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.1]
+
+- The credit note page id is now `credit-note`: the marketplace accepts only lowercase page ids, so 1.0.0 was refused
+  with `PageIdInvalid`.
+
 ## [1.0.0]
 
 - Rate limits: at most five calls at once; a 429 (`Retry-After`) or `X-MinLimit-Remaining: 0` pauses all calls, the
