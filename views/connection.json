@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "blocks": [
+    { "kind": "header", "title": "page.connection",
+      "actions": [
+        { "kind": "action", "label": "action.connect", "style": "primary",
+          "route": { "method": "post", "path": "/connection/authorize" }, "openUrlFrom": "url" },
+        { "kind": "action", "label": "action.disconnect", "confirm": "action.disconnectConfirm", "style": "danger",
+          "route": { "method": "post", "path": "/connection/disconnect" } }
+      ] },
+    { "kind": "text", "text": "text.connection" },
+    { "kind": "stat", "label": "label.status",
+      "source": { "route": { "method": "get", "path": "/connection" }, "field": "status" } },
+    { "kind": "stat", "label": "label.organisation",
+      "source": { "route": { "method": "get", "path": "/connection" }, "field": "organisation" } }
+  ]
+}

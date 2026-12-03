@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "blocks": [
+    { "kind": "header", "title": "page.backfill",
+      "actions": [
+        { "kind": "action", "label": "action.backfillRun", "style": "primary",
+          "route": { "method": "post", "path": "/backfill/run" } },
+        { "kind": "action", "label": "action.backfillRestart", "confirm": "action.backfillRestartConfirm", "style": "danger",
+          "route": { "method": "post", "path": "/backfill/restart" } }
+      ] },
+    { "kind": "text", "text": "text.backfill" },
+    { "kind": "stat", "label": "label.backfillState",
+      "source": { "route": { "method": "get", "path": "/backfill" }, "field": "state" } },
+    { "kind": "stat", "label": "label.backfillPhase",
+      "source": { "route": { "method": "get", "path": "/backfill" }, "field": "phase" } },
+    { "kind": "stat", "label": "label.documents",
+      "source": { "route": { "method": "get", "path": "/backfill" }, "field": "documents" } },
+    { "kind": "stat", "label": "label.synced",
+      "source": { "route": { "method": "get", "path": "/backfill" }, "field": "synced" } },
+    { "kind": "stat", "label": "label.stale",
+      "source": { "route": { "method": "get", "path": "/backfill" }, "field": "stale" } },
+    { "kind": "stat", "label": "label.queued",
+      "source": { "route": { "method": "get", "path": "/backfill" }, "field": "queued" } },
+    { "kind": "stat", "label": "label.failed",
+      "source": { "route": { "method": "get", "path": "/backfill" }, "field": "failed" } }
+  ]
+}

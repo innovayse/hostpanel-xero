@@ -1,0 +1,119 @@
+{
+  "manifestVersion": 2,
+  "id": "xero",
+  "name": "Xero",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Posts invoices, payments, refunds and credit notes to Xero, one way, with a per-document sync state and a backfill.",
+  "type": "App",
+  "category": "Accounting",
+  "color": "#13b5ea",
+  "entryPoint": "Innovayse.Hostpanel.Plugins.Xero.XeroPlugin",
+  "sdkVersion": "1.0",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "capabilities": [ "endpoints", "accountingSync" ],
+  "settings": [
+    { "key": "clientId", "label": "setting.clientId", "type": "text", "required": true,
+      "description": "setting.clientId.description" },
+    { "key": "clientSecret", "label": "setting.clientSecret", "type": "secret", "required": true,
+      "description": "setting.clientSecret.description" },
+    { "key": "redirectUri", "label": "setting.redirectUri", "type": "url", "required": true,
+      "description": "setting.redirectUri.description" },
+    { "key": "webhookKey", "label": "setting.webhookKey", "type": "secret", "required": true,
+      "description": "setting.webhookKey.description" },
+    { "key": "tokenKey", "label": "setting.tokenKey", "type": "secret", "required": true,
+      "description": "setting.tokenKey.description" },
+    { "key": "tenantId", "label": "setting.tenantId", "type": "text",
+      "description": "setting.tenantId.description" },
+    { "key": "accountMap", "label": "setting.accountMap", "type": "textarea", "required": true,
+      "placeholder": "USD sales=200 bank=090", "description": "setting.accountMap.description" },
+    { "key": "taxMap", "label": "setting.taxMap", "type": "textarea",
+      "placeholder": "OUTPUT2 = VAT|20|GB", "description": "setting.taxMap.description" }
+  ],
+  "locales": {
+    "en": {
+      "setting.clientId": "Client id",
+      "setting.clientId.description": "The client id of your Xero app (Web app, authorization code flow).",
+      "setting.clientSecret": "Client secret",
+      "setting.clientSecret.description": "The client secret of your Xero app. Stored encrypted and never shown again.",
+      "setting.redirectUri": "Redirect URI",
+      "setting.redirectUri.description": "The public address of this plugin's /oauth/callback route. Register the same address on the Xero app.",
+      "setting.webhookKey": "Webhook key",
+      "setting.webhookKey.description": "The webhooks key Xero shows for the app's webhook subscription.",
+      "setting.tokenKey": "Token encryption key",
+      "setting.tokenKey.description": "32 random bytes in base64. The OAuth tokens are encrypted with it. Changing it means connecting Xero again.",
+      "setting.tenantId": "Xero tenant id",
+      "setting.tenantId.description": "Optional. The organisation to use when you authorise more than one.",
+      "setting.accountMap": "Account mapping",
+      "setting.accountMap.description": "One line per panel currency: CUR sales=CODE bank=CODE. Documents in an unmapped currency are not posted.",
+      "setting.taxMap": "Tax mapping",
+      "setting.taxMap.description": "One line per tax: TAXTYPE = name|rate|jurisdiction, several taxes of one line joined with +. A line whose taxes are not listed is not posted. Lines without tax need no entry.",
+      "menu.xero": "Xero",
+      "menu.backfill": "Xero backfill",
+      "page.connection": "Xero connection",
+      "page.invoice": "Xero sync of an invoice",
+      "page.creditNote": "Xero sync of a credit note",
+      "page.backfill": "Xero backfill",
+      "text.connection": "Connect the Xero organisation the panel posts invoices to. Xero opens in a new tab.",
+      "text.backfill": "Loads the invoices and credit notes that existed before Xero was connected, or repairs a gap after an outage. Each run reads one page and saves where it stopped; run it until the state is done. Documents already in Xero are skipped.",
+      "label.status": "Status",
+      "label.organisation": "Organisation",
+      "label.state": "Sync state",
+      "label.attempts": "Attempts",
+      "label.lastError": "Last error",
+      "label.detail": "Detail",
+      "label.lastErrorAt": "Last error at",
+      "label.xeroId": "Xero id",
+      "label.writtenVersion": "Version written",
+      "label.payments": "Payments and reversals",
+      "label.paymentsSynced": "Payments synced",
+      "label.unmatchedReversals": "Reversals needing attention",
+      "label.refunds": "Refunds",
+      "label.refundsSynced": "Refunds synced",
+      "label.backfillState": "State",
+      "label.backfillPhase": "Reading",
+      "label.documents": "Documents read",
+      "label.synced": "In Xero",
+      "label.stale": "Already newer in Xero",
+      "label.queued": "Waiting",
+      "label.failed": "Need attention",
+      "action.connect": "Connect Xero",
+      "action.disconnect": "Disconnect",
+      "action.disconnectConfirm": "Forget the stored Xero connection? Documents are queued until you connect again.",
+      "action.backfillRun": "Run next page",
+      "action.backfillRestart": "Start over",
+      "action.backfillRestartConfirm": "Start the backfill again from the first page? Documents already in Xero are skipped."
+    }
+  },
+  "api": {
+    "admin": [
+      { "method": "get", "path": "/connection" },
+      { "method": "post", "path": "/connection/authorize", "rateLimit": "strict" },
+      { "method": "post", "path": "/connection/disconnect", "rateLimit": "strict" },
+      { "method": "get", "path": "/invoices/{invoiceId}/sync" },
+      { "method": "get", "path": "/credit-notes/{creditNoteId}/sync" },
+      { "method": "get", "path": "/backfill" },
+      { "method": "post", "path": "/backfill/run", "rateLimit": "strict" },
+      { "method": "post", "path": "/backfill/restart", "rateLimit": "strict" }
+    ],
+    "callbacks": [
+      { "method": "get", "path": "/oauth/callback", "rateLimit": "strict" },
+      { "method": "post", "path": "/webhooks" }
+    ]
+  },
+  "ui": {
+    "admin": {
+      "menus": [
+        { "id": "xero", "label": "menu.xero", "page": "connection", "icon": "book" },
+        { "id": "xeroBackfill", "label": "menu.backfill", "page": "backfill", "icon": "book" }
+      ],
+      "pages": [
+        { "id": "connection", "path": "/connection", "title": "page.connection", "view": "views/connection.json" },
+        { "id": "backfill", "path": "/backfill", "title": "page.backfill", "view": "views/backfill.json" },
+        { "id": "invoice", "path": "/invoices/{invoiceId}", "title": "page.invoice", "view": "views/invoice.json" },
+        { "id": "creditNote", "path": "/credit-notes/{creditNoteId}", "title": "page.creditNote", "view": "views/credit-note.json" }
+      ]
+    }
+  }
+}

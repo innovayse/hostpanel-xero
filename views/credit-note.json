@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "blocks": [
+    { "kind": "header", "title": "page.creditNote" },
+    { "kind": "stat", "label": "label.state",
+      "source": { "route": { "method": "get", "path": "/credit-notes/{creditNoteId}/sync" }, "field": "state" } },
+    { "kind": "stat", "label": "label.lastError",
+      "source": { "route": { "method": "get", "path": "/credit-notes/{creditNoteId}/sync" }, "field": "lastError" } },
+    { "kind": "stat", "label": "label.detail",
+      "source": { "route": { "method": "get", "path": "/credit-notes/{creditNoteId}/sync" }, "field": "detail" } },
+    { "kind": "stat", "label": "label.lastErrorAt",
+      "source": { "route": { "method": "get", "path": "/credit-notes/{creditNoteId}/sync" }, "field": "lastErrorAt" } },
+    { "kind": "stat", "label": "label.attempts",
+      "source": { "route": { "method": "get", "path": "/credit-notes/{creditNoteId}/sync" }, "field": "attempts" } },
+    { "kind": "stat", "label": "label.xeroId",
+      "source": { "route": { "method": "get", "path": "/credit-notes/{creditNoteId}/sync" }, "field": "xeroId" } },
+    { "kind": "stat", "label": "label.writtenVersion",
+      "source": { "route": { "method": "get", "path": "/credit-notes/{creditNoteId}/sync" }, "field": "writtenVersion" } }
+  ]
+}
