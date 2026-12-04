@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.2] - 2026-12-04
+
+- `plugin.json` names `documentationUrl` (the README) and `supportUrl` (the issue tracker) of the public repository,
+  so the marketplace page links to the documentation and to support.
+
 ## [1.0.1]
 
 - The credit note page id is now `credit-note`: the marketplace accepts only lowercase page ids, so 1.0.0 was refused
