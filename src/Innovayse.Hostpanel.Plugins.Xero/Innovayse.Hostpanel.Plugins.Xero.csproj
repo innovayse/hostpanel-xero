@@ -6,7 +6,7 @@
     <AssemblyName>Innovayse.Hostpanel.Plugins.Xero</AssemblyName>
     <RootNamespace>Innovayse.Hostpanel.Plugins.Xero</RootNamespace>
     <!-- Must equal "version" in plugin.json. -->
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
   </PropertyGroup>
 
   <ItemGroup>
